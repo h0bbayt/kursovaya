@@ -1,0 +1,12 @@
+{% extends "trainer/base.html" %}
+{% block title %}Вход · ПДД Онлайн{% endblock %}
+{% block content %}
+<section class="narrow panel auth">
+  <h1>Вход</h1>
+  <form method="post">{% csrf_token %}{{ form.as_p }}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button primary">Войти</button>
+  </form>
+  <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+</section>
+{% endblock %}

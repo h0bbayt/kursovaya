@@ -1,0 +1,20 @@
+{% extends "trainer/base.html" %}
+{% block title %}Работа над ошибками · ПДД Онлайн{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Работа над ошибками</h1>
+  {% if mistakes %}
+    <p class="lede">Ответьте правильно, чтобы убрать вопрос из списка.</p>
+    <div class="actions">
+      <form method="post" action="{% url 'start' 'errors' %}">{% csrf_token %}<button class="button primary">Начать повторение</button></form>
+      <details class="clear-mistakes">
+        <summary>Очистить историю ошибок</summary>
+        <form method="post" action="{% url 'clear_mistakes' %}">{% csrf_token %}<p>Удалить все вопросы из списка повторения?</p><button class="button">Очистить список</button></form>
+      </details>
+    </div>
+    <ol class="mistake-list">
+      {% for mistake in mistakes %}<li class="panel"><small>{{ mistake.question.ticket }}, вопрос {{ mistake.question.position }}</small><p>{{ mistake.question.text }}</p></li>{% endfor %}
+    </ol>
+  {% else %}<p class="notice">У вас нет ошибок. Отличная работа!</p>{% endif %}
+</section>
+{% endblock %}

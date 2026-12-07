@@ -1,0 +1,17 @@
+{% extends "trainer/base.html" %}
+{% block title %}Результат · ПДД Онлайн{% endblock %}
+{% block content %}
+<section class="narrow panel">
+  <span class="eyebrow">{{ attempt.get_mode_display }}</span>
+  <h1>{{ attempt.get_status_display }}</h1>
+  {% if attempt.reason %}<p class="lede">{{ attempt.reason }}</p>{% endif %}
+  <dl class="grid metrics">
+    <div><dt>Правильно</dt><dd>{{ correct }}</dd></div>
+    <div><dt>Ошибок</dt><dd>{{ wrong }}</dd></div>
+    <div><dt>Отвечено</dt><dd>{{ attempt.cursor }} из {{ total }}</dd></div>
+  </dl>
+  <div class="actions"><a class="button primary" href="{% url 'review' attempt.pk %}">Показать разбор</a>
+    {% if attempt.mode == 'exam' %}<a class="button" href="{% url 'exam' %}">К экзамену</a>{% else %}<a class="button" href="{% url 'home' %}">На главную</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

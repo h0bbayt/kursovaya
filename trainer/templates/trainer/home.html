@@ -1,0 +1,25 @@
+{% extends "trainer/base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Категория B</span>
+    <h1>Теоретический<br>экзамен по ПДД</h1>
+    <p class="lede">Подготовьтесь к экзамену ГИБДД. Решайте билеты, тренируйтесь по темам и возвращайтесь к вопросам, в которых ошиблись.</p>
+    <div class="actions"><a class="button primary" href="{% url 'exam' %}">Начать экзамен</a><a class="button" href="{% url 'topics' %}">Выбрать тему</a></div>
+  </div>
+  <div class="hero-media">
+    <img src="{% static 'trainer/mainImage.png' %}" alt="">
+  </div>
+</section>
+<section aria-labelledby="modes">
+  <h2 id="modes">Режимы подготовки</h2>
+  <div class="grid mode-grid">
+    <a class="mode-card" href="{% url 'exam' %}"><span class="card-meta">20 вопросов · 20 минут</span><strong>Экзамен</strong><p>Случайный билет и дополнительные вопросы за ошибки.</p></a>
+    <a class="mode-card" href="{% url 'topics' %}"><span class="card-meta">Ответы с пояснениями</span><strong>Тренировка по темам</strong><p>Отработайте отдельные разделы ПДД в удобном темпе.</p></a>
+    <a class="mode-card" href="{% url 'tickets' %}"><span class="card-meta">40 билетов</span><strong>Тренировка по билетам</strong><p>Выберите билет и решите его целиком без таймера.</p></a>
+    <a class="mode-card" href="{% url 'marathon' %}"><span class="card-meta">800 вопросов · без таймера</span><strong>Марафон</strong><p>Пройдите все вопросы в случайном порядке.</p></a>
+  </div>
+  <p><a href="{% url 'mistakes' %}">Работа над ошибками</a></p>
+</section>
+{% endblock %}

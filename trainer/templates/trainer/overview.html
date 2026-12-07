@@ -1,0 +1,26 @@
+{% extends "trainer/base.html" %}
+{% block title %}{% if mode == "exam" %}Экзамен{% else %}Марафон{% endif %} · ПДД Онлайн{% endblock %}
+{% block content %}
+<div class="narrow panel">
+  {% if mode == "exam" %}
+    <h1>Экзамен</h1>
+    <p class="lede">20 вопросов из четырёх блоков. На ответы отводится 20 минут.</p>
+    <ul class="rules">
+      <li>За одну ошибку добавляются 5 вопросов и 5 минут.</li>
+      <li>За две ошибки в разных блоках добавляются 10 вопросов и 10 минут.</li>
+      <li>Три ошибки, две ошибки в одном блоке, ошибка в дополнительных вопросах или истечение времени приводят к несдаче.</li>
+    </ul>
+  {% else %}
+    <h1>Марафон</h1>
+    <p class="lede">{{ total }} вопросов в случайном порядке. Время не ограничено. После каждого ответа вы увидите пояснение и текущий счёт.</p>
+  {% endif %}
+  <div class="actions">
+    {% if active %}<a class="button primary" href="{% url 'attempt' active.pk %}">Продолжить {% if mode == "exam" %}экзамен{% else %}марафон{% endif %}</a>{% endif %}
+    {% if mode == "exam" or not active %}
+      <form action="{% url 'start' mode %}" method="post">{% csrf_token %}
+        <button class="button {% if not active %}primary{% endif %}">{% if mode == "exam" %}{% if active %}Начать новый экзамен{% else %}Начать экзамен{% endif %}{% else %}Начать марафон{% endif %}</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

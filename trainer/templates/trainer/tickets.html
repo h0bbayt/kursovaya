@@ -1,0 +1,15 @@
+{% extends "trainer/base.html" %}
+{% block title %}Билеты · ПДД Онлайн{% endblock %}
+{% block content %}
+<h1>Тренировка по билетам</h1>
+<p class="lede">Выберите билет. После каждого ответа можно прочитать пояснение.</p>
+<div class="grid ticket-grid">
+{% for ticket in tickets %}
+  {% if ticket.total %}
+  <form action="{% url 'start_selected' 'ticket' ticket.pk %}" method="post">{% csrf_token %}
+    <button class="mode-card ticket-card"><strong>Билет {{ ticket.number }}</strong><span class="card-meta">Вопросов: {{ ticket.total }}</span></button>
+  </form>
+  {% endif %}
+{% empty %}<p>Билеты пока не добавлены.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Тренажёр ПДД категории B{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'trainer/style.css' %}">
+  <script defer src="{% static 'trainer/app.js' %}"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="{% url 'home' %}"><img class="brand-logo" src="{% static 'trainer/logo2.png' %}" alt=""> ПДД Онлайн</a>
+    <nav aria-label="Основная навигация">
+      <a href="{% url 'exam' %}">Экзамен</a>
+      <a href="{% url 'topics' %}">Темы</a>
+      <a href="{% url 'tickets' %}">Билеты</a>
+      <a href="{% url 'marathon' %}">Марафон</a>
+      <a href="{% url 'profile' %}">Статистика</a>
+    </nav>
+    <div class="account">
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="text-button">Выйти</button></form>
+      {% else %}
+        <a class="account-link" href="{% url 'login' %}">Войти</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="shell main {% block main_class %}{% endblock %}" id="main">
+  {% if messages %}{% for message in messages %}<p class="notice {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="shell footer-inner"><span>© 2026 ПДД Онлайн</span>
+  <a href="{% url 'home' %}">Тренажёр категории B</a></div>
+</footer>
+</body>
+</html>

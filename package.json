@@ -1,0 +1,11 @@
+{
+  "name": "pdd-online-styles",
+  "private": true,
+  "scripts": {
+    "build:css": "sass --no-source-map styles/style.scss trainer/static/trainer/style.css",
+    "watch:css": "sass --watch --no-source-map styles/style.scss:trainer/static/trainer/style.css"
+  },
+  "devDependencies": {
+    "sass": "^1.93.0"
+  }
+}

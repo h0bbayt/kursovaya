@@ -1,0 +1,44 @@
+{% extends "trainer/base.html" %}
+{% load static l10n pdd %}
+{% block title %}Вопрос {{ number }} · ПДД Онлайн{% endblock %}
+{% block content %}
+<section class="narrow quiz">
+  <div class="quiz-heading">
+    <div><span class="eyebrow">{{ attempt.get_mode_display }}</span>
+    <h1>{% if extra %}Дополнительные вопросы{% elif attempt.label %}{{ attempt.label }}{% else %}Вопрос {{ number }} из {{ stage_total }}{% endif %}</h1></div>
+    {% if remaining != None %}<div class="timer" data-seconds="{{ remaining|unlocalize }}"><span>Осталось времени</span><strong role="timer"></strong><noscript>Обновите страницу, чтобы проверить остаток времени ({{ remaining|floatformat:0 }} сек.).</noscript></div>{% endif %}
+  </div>
+  {% if extra or attempt.label %}<p class="card-meta">Вопрос {{ number }} из {{ stage_total }}</p>{% endif %}
+  <progress max="{{ stage_total }}" value="{{ progress }}" aria-label="Прогресс прохождения"></progress>
+  {% if not is_exam %}<p class="score"><span>Правильно: {{ correct_count }}</span><span>Ошибок: {{ wrong_count }}</span></p>{% endif %}
+  <div class="panel question-panel">
+    {% if question.image %}{% static "trainer/questions/" as images %}<img class="question-image" src="{{ images }}{{ question.image }}" alt="Иллюстрация к вопросу">{% endif %}
+    {% if not answer %}<form method="post">{% csrf_token %}
+    {% endif %}
+      <input type="hidden" name="position" value="{{ attempt.cursor }}">
+      <fieldset>
+        <legend>{{ question.text }}</legend>
+        {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+        {% for choice in question.choices %}
+          <label class="answer{% if answer %}{% if forloop.counter0 == question.correct %} correct-choice{% elif forloop.counter0 == answer.chosen %} wrong-choice{% endif %}{% endif %}">
+            <input type="radio" name="choice" value="{{ forloop.counter0 }}" {% if answer %}disabled {% if forloop.counter0 == answer.chosen %}checked{% endif %}{% else %}required{% endif %}>
+            <span>{{ choice }}{% if answer and forloop.counter0 == question.correct %} <strong class="choice-note">· Правильный ответ</strong>{% endif %}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+    {% if answer %}
+      <section class="inline-feedback">
+        <h2>{% if answer.is_correct %}Верно{% else %}Ошибка{% endif %}</h2>
+        {% if question.explanation %}<p>{{ question.explanation|linebreaksbr }}</p>{% endif %}
+        {% rule_links question.explanation as links %}
+        <p class="rule-links">{% for label, url in links %}<a href="{{ url }}">{{ label }}</a>{% endfor %}</p>
+        <a class="button primary" href="{% url 'attempt' attempt.pk %}">{% if attempt.finished %}К результату{% else %}Следующий вопрос{% endif %}</a>
+      </section>
+    {% else %}
+      <div class="actions"><button class="button primary" name="action" value="answer">Ответить</button></div>
+      </form>
+    {% endif %}
+  </div>
+  {% if not is_exam and not attempt.finished %}<form class="quiet-action" method="post" action="{% url 'attempt' attempt.pk %}">{% csrf_token %}<button class="text-button" name="action" value="exit">Выйти из тренировки</button></form>{% endif %}
+</section>
+{% endblock %}

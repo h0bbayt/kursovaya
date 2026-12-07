@@ -1,0 +1,17 @@
+{% extends "trainer/base.html" %}
+{% block title %}Разбор ошибок · ПДД Онлайн{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Разбор ошибок</h1>
+  {% for answer in errors %}
+  <article class="panel review-item">
+    <p class="eyebrow">Вопрос {{ answer.position|add:1 }}</p>
+    {% include "trainer/explanation.html" with question=answer.snapshot %}
+  </article>
+  {% empty %}<p class="notice">В этой попытке нет неверных ответов.</p>{% endfor %}
+  <div class="actions">
+    <a class="button" href="{% url 'result' attempt.pk %}">Вернуться к результату</a>
+    {% if user.is_authenticated %}<a class="button primary" href="{% url 'mistakes' %}">Работа над ошибками</a>{% endif %}
+  </div>
+</section>
+{% endblock %}

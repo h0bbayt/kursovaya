@@ -1,0 +1,19 @@
+{% extends "trainer/base.html" %}
+{% block title %}Тренировка по темам · ПДД Онлайн{% endblock %}
+{% block content %}
+<h1>Тренировка по темам</h1>
+<p class="lede">Выберите раздел. После ответа появится правильный вариант и пояснение.</p>
+<div class="grid items">
+{% for topic in topics %}
+  {% if topic.total %}
+  <article class="item panel">
+    <div>
+      <h2>{{ topic.name }}</h2>
+      <div class="topic-progress"><progress value="{{ topic.learned }}" max="{{ topic.total }}" aria-label="Освоение темы"></progress><span>{{ topic.learned }} из {{ topic.total }}</span></div>
+    </div>
+    <form action="{% url 'start_selected' 'topic' topic.pk %}" method="post">{% csrf_token %}<button class="button">Тренироваться</button></form>
+  </article>
+  {% endif %}
+{% empty %}<p>Темы пока не добавлены.</p>{% endfor %}
+</div>
+{% endblock %}

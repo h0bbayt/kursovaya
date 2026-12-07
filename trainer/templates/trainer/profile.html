@@ -1,0 +1,43 @@
+{% extends "trainer/base.html" %}
+{% block title %}Статистика · ПДД Онлайн{% endblock %}
+{% block content %}
+<h1>Личный кабинет</h1>
+<p class="lede">{{ user.email }}</p>
+<div class="actions"><a class="button" href="{% url 'mistakes' %}">Работа над ошибками · {{ mistake_count }}</a>{% if user.is_staff %}<a class="button" href="{% url 'admin:index' %}">Администрирование</a>{% endif %}</div>
+{% if count %}
+<dl class="grid metrics">
+  <div><dt>Экзаменов пройдено</dt><dd>{{ count }}</dd></div>
+  <div><dt>Успешных попыток</dt><dd>{{ rate }}%</dd></div>
+  <div><dt>Сдано / не сдано</dt><dd>{{ passed }} / {{ failed }}</dd></div>
+</dl>
+<div class="grid profile-grid">
+  <section class="panel">
+    <h2>Динамика результатов</h2>
+    <p class="card-meta">Доля успешных результатов по дням</p>
+    <ul class="chart">
+      {% for date, value in trend %}
+      <li><time datetime="{{ date|date:'Y-m-d' }}">{{ date|date:"d.m" }}</time><meter min="0" max="100" value="{{ value }}" aria-label="Успешных попыток за {{ date }}"></meter><strong>{{ value }}%</strong></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>Последние экзамены</h2>
+    <ul class="history">
+      {% for attempt in history %}<li><a href="{% url 'result' attempt.pk %}">{{ attempt.finished|date:"d.m.Y H:i" }}</a><span>{{ attempt.get_status_display }}</span></li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% else %}
+<section class="panel"><h2>Ваш первый экзамен</h2><p>Завершите попытку, чтобы увидеть результат и динамику подготовки.</p><a class="button primary" href="{% url 'exam' %}">Перейти к экзамену</a></section>
+{% endif %}
+<div class="grid profile-grid">
+  <section class="panel">
+    <h2>Проблемные темы</h2>
+    <ul class="history">{% for name, errors in problems %}<li><span>{{ name }}</span><strong>{{ errors }}</strong></li>{% empty %}<li>Ошибок пока нет.</li>{% endfor %}</ul>
+  </section>
+  <section class="panel">
+    <h2>Освоение тем</h2>
+    <ul class="history">{% for topic in topics %}<li><span>{{ topic.name }}</span><span>{{ topic.learned }} / {{ topic.total }}</span></li>{% endfor %}</ul>
+  </section>
+</div>
+{% endblock %}

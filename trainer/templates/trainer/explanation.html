@@ -1,0 +1,8 @@
+{% load static pdd %}
+{% if question.image %}{% static "trainer/questions/" as images %}<img class="question-image" src="{{ images }}{{ question.image }}" alt="Иллюстрация к вопросу" loading="lazy">{% endif %}
+<h2>{{ question.text }}</h2>
+<p><strong>Ваш ответ</strong> {{ answer.chosen_text }}</p>
+<p><strong>Правильный ответ</strong> {{ question.correct_text }}</p>
+{% if question.explanation %}<p>{{ question.explanation|linebreaksbr }}</p>{% endif %}
+{% rule_links question.explanation as links %}
+<p class="rule-links">{% for label, url in links %}<a href="{{ url }}">{{ label }}</a>{% endfor %}</p>
